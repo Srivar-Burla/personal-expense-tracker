@@ -1,6 +1,11 @@
 from fastapi import FastAPI
 app = FastAPI()
 
+from database import engine, Base
+import models
+
+Base.metadata.create_all(bind=engine)
+
 @app.get("/")
 def read_root():
     return {"message":"Personal Finance Tracker API is running"}
