@@ -1,4 +1,4 @@
-# Personal Finance Tracker
+# Personal Expense Tracker
 
 A REST API for logging and querying personal expenses, built with FastAPI and PostgreSQL. This is Project 1 in a series of full-stack builds, written to understand backend development from first principles rather than to ship a finished product.
 

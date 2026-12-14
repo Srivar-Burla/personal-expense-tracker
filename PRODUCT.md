@@ -1,10 +1,10 @@
-# Personal Finance Tracker: Product Notes
+# Personal Expense Tracker: Product Notes
 
 ## Why this exists
 
 Two reasons, stated plainly.
 
-First, it is a learning vehicle. I am a PM with five years at ICICI Bank, and I understand how applications fit together (frontend, backend, the APIs between them) without having built one end to end. This project closes that gap by making me write and understand every line, not generate it.
+First, it is a learning vehicle. I am a product manager with five years of experience, and I understand how applications fit together (frontend, backend, the APIs between them) without having built one end to end. This project closes that gap by making me write and understand every line, not generate it.
 
 Second, it solves a small real problem I have. I spend across a spread of instruments (UPI on two banks, a couple of credit cards, a wallet, occasional cash) and I have no single place that tells me where my money actually goes. Existing apps either want bank access I would rather not grant, or they bucket spending in ways that do not match how I think about mine.
 
@@ -22,7 +22,7 @@ That framing drives two early decisions. Recording has to be low friction, so mo
 
 **Medium and source are two different things.** `payment_medium` is the rail or instrument type (UPI, credit card, wallet, cash). `payment_source` is the specific instrument behind it ("SBI UPI", "HDFC Credit Card"). Keeping them separate lets me later ask both "how much did I spend on cards" and "how much on the HDFC card specifically" without parsing strings.
 
-**Source is free text today, a table tomorrow.** Right now `payment_source` is an optional string, which is fine for getting moving but invites drift, where "HDFC CC", "HDFC Credit Card", and "hdfc cc" become three different things in reports. The next step turns payment sources into their own table and links transactions to it with a foreign key. That is the same normalization logic any clean data model uses: define a thing once, reference it everywhere, and the reports stay trustworthy. This is the part of the build closest to my DEH work, where the cost of inconsistent reference data shows up downstream in every report and reconciliation.
+**Source is free text today, a table tomorrow.** Right now `payment_source` is an optional string, which is fine for getting moving but invites drift, where "HDFC CC", "HDFC Credit Card", and "hdfc cc" become three different things in reports. The next step turns payment sources into their own table and links transactions to it with a foreign key. That is the same normalization logic any clean data model uses: define a thing once, reference it everywhere, and the reports stay trustworthy. This is the part of the build closest to my API platform work, where the cost of inconsistent reference data shows up downstream in every report and reconciliation.
 
 **Categories are stored lowercase.** A filter for "food" should not miss rows tagged "Food". Normalizing case at write time is cheaper than special casing every read.
 
